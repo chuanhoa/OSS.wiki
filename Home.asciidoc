@@ -1,0 +1,210 @@
+Udacity
+
+[training@localhost ~]$ ls
+Desktop  Documents  Downloads  eclipse  Pictures  Public  src  udacity_training  workspace
+[training@localhost ~]$ ls udacity_training/
+code  data
+[training@localhost ~]$ ls udacity_training/code
+mapper.py  reducer.py
+[training@localhost ~]$ ls udacity_training/data
+access_log.gz  purchases.txt
+[training@localhost ~]$ 
+[training@localhost ~]$ cd udacity_training/data/
+[training@localhost data]$ 
+[training@localhost data]$ ls
+access_log.gz  purchases.txt
+[training@localhost data]$ hadoop fs -ls
+[training@localhost data]$ 
+[training@localhost data]$ hadoop fs -put purchases.txt 
+[training@localhost data]$ 
+[training@localhost data]$ hadoop fs -ls
+Found 1 items
+-rw-r--r--   1 training supergroup  211312924 2016-07-27 15:06 purchases.txt
+[training@localhost data]$ 
+[training@localhost data]$ hadoop fs -tail purchases.txt 
+31	17:59	Norfolk	Toys	164.34	MasterCard
+2012-12-31	17:59	Chula Vista	Music	380.67	Visa
+2012-12-31	17:59	Hialeah	Toys	115.21	MasterCard
+2012-12-31	17:59	Indianapolis	Men's Clothing	158.28	MasterCard
+2012-12-31	17:59	Norfolk	Garden	414.09	MasterCard
+2012-12-31	17:59	Baltimore	DVDs	467.3	Visa
+2012-12-31	17:59	Santa Ana	Video Games	144.73	Visa
+2012-12-31	17:59	Gilbert	Consumer Electronics	354.66	Discover
+2012-12-31	17:59	Memphis	Sporting Goods	124.79	Amex
+2012-12-31	17:59	Chicago	Men's Clothing	386.54	MasterCard
+2012-12-31	17:59	Birmingham	CDs	118.04	Cash
+2012-12-31	17:59	Las Vegas	Health and Beauty	420.46	Amex
+2012-12-31	17:59	Wichita	Toys	383.9	Cash
+2012-12-31	17:59	Tucson	Pet Supplies	268.39	MasterCard
+2012-12-31	17:59	Glendale	Women's Clothing	68.05	Amex
+2012-12-31	17:59	Albuquerque	Toys	345.7	MasterCard
+2012-12-31	17:59	Rochester	DVDs	399.57	Amex
+2012-12-31	17:59	Greensboro	Baby	277.27	Discover
+2012-12-31	17:59	Arlington	Women's Clothing	134.95	MasterCard
+2012-12-31	17:59	Corpus Christi	DVDs	441.61	Discover
+[training@localhost data]$ 
+[training@localhost data]$ hadoop fs -mv purchases.txt newname.txt
+[training@localhost data]$ hadoop fs -ls
+Found 1 items
+-rw-r--r--   1 training supergroup  211312924 2016-07-27 15:06 newname.txt
+[training@localhost data]$ hadoop fs -rm newname.txt
+Deleted newname.txt
+[training@localhost data]$ hadoop fs -ls
+[training@localhost data]$ 
+[training@localhost data]$ hadoop fs -mkdir myinput
+[training@localhost data]$ hadoop fs -put purchases.txt myinput
+[training@localhost data]$ 
+[training@localhost data]$ hadoop fs -ls
+Found 1 items
+drwxr-xr-x   - training supergroup          0 2016-07-27 15:10 myinput
+[training@localhost data]$ hadoop fs -ls myinput
+Found 1 items
+-rw-r--r--   1 training supergroup  211312924 2016-07-27 15:10 myinput/purchases.txt
+[training@localhost data]$ 
+
+[training@localhost code]$ hadoop jar /usr/lib/hadoop-0.20-mapreduce/contrib/streaming/hadoop-streaming-2.0.0-mr1-cdh4.1.1.jar -mapper mapper.py -reducer reducer.py -file mapper.py -file reducer.py -input myinput -output joboutput
+packageJobJar: [mapper.py, reducer.py, /tmp/hadoop-training/hadoop-unjar8858912100552050070/] [] /tmp/streamjob6225369743328422680.jar tmpDir=null
+16/07/27 15:16:48 WARN mapred.JobClient: Use GenericOptionsParser for parsing the arguments. Applications should implement Tool for the same.
+16/07/27 15:16:48 WARN snappy.LoadSnappy: Snappy native library is available
+16/07/27 15:16:48 INFO snappy.LoadSnappy: Snappy native library loaded
+16/07/27 15:16:48 INFO mapred.FileInputFormat: Total input paths to process : 1
+16/07/27 15:16:49 INFO streaming.StreamJob: getLocalDirs(): [/var/lib/hadoop-hdfs/cache/training/mapred/local]
+16/07/27 15:16:49 INFO streaming.StreamJob: Running job: job_201607271454_0002
+16/07/27 15:16:49 INFO streaming.StreamJob: To kill this job, run:
+16/07/27 15:16:49 INFO streaming.StreamJob: UNDEF/bin/hadoop job  -Dmapred.job.tracker=0.0.0.0:8021 -kill job_201607271454_0002
+16/07/27 15:16:49 INFO streaming.StreamJob: Tracking URL: http://0.0.0.0:50030/jobdetails.jsp?jobid=job_201607271454_0002
+16/07/27 15:16:50 INFO streaming.StreamJob:  map 0%  reduce 0%
+16/07/27 15:17:04 INFO streaming.StreamJob:  map 9%  reduce 0%
+16/07/27 15:17:07 INFO streaming.StreamJob:  map 13%  reduce 0%
+16/07/27 15:17:10 INFO streaming.StreamJob:  map 19%  reduce 0%
+16/07/27 15:17:13 INFO streaming.StreamJob:  map 24%  reduce 0%
+16/07/27 15:17:16 INFO streaming.StreamJob:  map 30%  reduce 0%
+16/07/27 15:17:19 INFO streaming.StreamJob:  map 34%  reduce 0%
+16/07/27 15:17:22 INFO streaming.StreamJob:  map 40%  reduce 0%
+16/07/27 15:17:26 INFO streaming.StreamJob:  map 45%  reduce 0%
+16/07/27 15:17:29 INFO streaming.StreamJob:  map 50%  reduce 0%
+16/07/27 15:17:46 INFO streaming.StreamJob:  map 78%  reduce 17%
+16/07/27 15:17:47 INFO streaming.StreamJob:  map 79%  reduce 17%
+16/07/27 15:17:49 INFO streaming.StreamJob:  map 82%  reduce 25%
+16/07/27 15:17:52 INFO streaming.StreamJob:  map 88%  reduce 25%
+16/07/27 15:17:55 INFO streaming.StreamJob:  map 93%  reduce 25%
+16/07/27 15:17:58 INFO streaming.StreamJob:  map 99%  reduce 25%
+16/07/27 15:18:01 INFO streaming.StreamJob:  map 100%  reduce 25%
+16/07/27 15:18:07 INFO streaming.StreamJob:  map 100%  reduce 67%
+16/07/27 15:18:10 INFO streaming.StreamJob:  map 100%  reduce 71%
+16/07/27 15:18:13 INFO streaming.StreamJob:  map 100%  reduce 76%
+16/07/27 15:18:16 INFO streaming.StreamJob:  map 100%  reduce 79%
+16/07/27 15:18:20 INFO streaming.StreamJob:  map 100%  reduce 83%
+16/07/27 15:18:23 INFO streaming.StreamJob:  map 100%  reduce 87%
+16/07/27 15:18:26 INFO streaming.StreamJob:  map 100%  reduce 91%
+16/07/27 15:18:29 INFO streaming.StreamJob:  map 100%  reduce 95%
+16/07/27 15:18:32 INFO streaming.StreamJob:  map 100%  reduce 99%
+16/07/27 15:18:33 INFO streaming.StreamJob:  map 100%  reduce 100%
+16/07/27 15:18:36 INFO streaming.StreamJob: Job complete: job_201607271454_0002
+16/07/27 15:18:36 INFO streaming.StreamJob: Output: joboutput
+[training@localhost code]$ 
+
+[training@localhost code]$ hadoop fs -ls joboutput
+Found 3 items
+-rw-r--r--   1 training supergroup          0 2016-07-27 15:18 joboutput/_SUCCESS
+drwxr-xr-x   - training supergroup          0 2016-07-27 15:16 joboutput/_logs
+-rw-r--r--   1 training supergroup       2296 2016-07-27 15:18 joboutput/part-00000
+[training@localhost code]$ 
+[training@localhost code]$ hadoop fs -head joboutput/part-00000
+-head: Unknown command
+[training@localhost code]$ hadoop fs -cat joboutput/part-00000 | head -5
+Albuquerque 	10052311.42
+Anaheim 	10076416.36
+Anchorage 	9933500.4
+Arlington 	10072207.97
+Atlanta 	9997146.7
+[training@localhost code]$ hadoop fs -tail joboutput/part-00000
+	10053642.6
+Miami 	9947316.07
+Milwaukee 	10064482.65
+Minneapolis 	10011757.78
+Nashville 	9961450.51
+New Orleans 	9949257.75
+New York 	10085293.55
+Newark 	10144052.8
+Norfolk 	10088563.17
+North Las Vegas 	10029652.51
+Oakland 	9947292.52
+Oklahoma City 	10118986.25
+Omaha 	10026642.34
+Orlando 	10074922.52
+Philadelphia 	10190080.26
+Phoenix 	10079076.7
+Pittsburgh 	10090124.82
+Plano 	10046103.61
+Portland 	10007635.77
+Raleigh 	10061442.54
+Reno 	10079955.16
+Richmond 	9992941.59
+Riverside 	10006695.42
+Rochester 	10067606.92
+Sacramento 	10123468.18
+Saint Paul 	10057233.57
+San Antonio 	10014441.7
+San Bernardino 	9965152.04
+San Diego 	9966038.39
+San Francisco 	9995570.54
+San Jose 	9936721.41
+Santa Ana 	10050309.93
+Scottsdale 	10037929.85
+Seattle 	9936267.37
+Spokane 	10083362.98
+St. Louis 	10002105.14
+St. Petersburg 	9986495.54
+Stockton 	10006412.64
+Tampa 	10106428.55
+Toledo 	10020768.88
+Tucson 	9998252.47
+Tulsa 	10064955.9
+Virginia Beach 	10086553.5
+Washington 	10139363.39
+Wichita 	10083643.21
+Winston–Salem 	10044011.83
+
+[training@localhost code]$ hadoop fs -cat joboutput/part-00000 | head -5
+Albuquerque 	10052311.42
+Anaheim 	10076416.36
+Anchorage 	9933500.4
+Arlington 	10072207.97
+Atlanta 	9997146.7
+[training@localhost code]$ 
+[training@localhost code]$ hadoop fs -get joboutput/part-00000 mylocalfile.txt
+[training@localhost code]$ ls
+mapper.py  mylocalfile.txt  reducer.py
+[training@localhost code]$ 
+[training@localhost code]$ ./mapper.py 
+field1	f2	f3	f4	f5	f6
+fieldA	FB	FC	FD	FE	FF
+f3	f5
+FC	FE
+[training@localhost code]$ head -10 ../data/purchases.txt > testfile
+[training@localhost code]$ cat testfile | ./mapper.py 
+San Jose	214.05
+Fort Worth	153.57
+San Diego	66.08
+Pittsburgh	493.51
+Omaha	235.63
+Stockton	247.18
+Austin	379.6
+New York	296.8
+Corpus Christi	25.38
+Fort Worth	213.88
+[training@localhost code]$ cat testfile | ./mapper.py | sort | ./reducer.py 
+Austin 	379.6
+Corpus Christi 	25.38
+Fort Worth 	367.45
+New York 	296.8
+Omaha 	235.63
+Pittsburgh 	493.51
+San Diego 	66.08
+San Jose 	214.05
+Stockton 	247.18
+[training@localhost code]$ 
+
+
+
