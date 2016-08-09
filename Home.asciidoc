@@ -1,5 +1,7 @@
 Udacity
 
+https://twitter.com/palafo/lists/breakingnews
+
 [training@localhost ~]$ ls
 Desktop  Documents  Downloads  eclipse  Pictures  Public  src  udacity_training  workspace
 [training@localhost ~]$ ls udacity_training/
