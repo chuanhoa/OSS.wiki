@@ -1,5 +1,38 @@
 Cloudera
 
+yum repolist
+yum list mysql
+
+http://<CM>:7180
+training@lion:~$ java -version ; echo $JAVA_HOME ; env | grep PATH
+java version "1.7.0_67"
+Java(TM) SE Runtime Environment (build 1.7.0_67-b01)
+Java HotSpot(TM) 64-Bit Server VM (build 24.65-b04, mixed mode)
+/usr/java/default
+PATH=/usr/lib64/qt-3.3/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin:/sbin:/usr/java/jdk1.7.0_67-cloudera/bin:/usr/java/default/bin:/home/training/bin:/home/training/training_materials/admin/scripts
+training@lion:~$ sudo rpm -qa | grep python-2.6
+python-2.6.6-52.el6.x86_64
+training@lion:~$ chkconfig | grep mysqld
+mysqld         	0:off	1:off	2:on	3:on	4:on	5:on	6:off
+training@lion:~$ sudo service mysqld status
+mysqld (pid  1369) is running...
+training@lion:~$ java -version ; echo $JAVA_HOME ; env | grep PATH
+java version "1.7.0_67"
+Java(TM) SE Runtime Environment (build 1.7.0_67-b01)
+Java HotSpot(TM) 64-Bit Server VM (build 24.65-b04, mixed mode)
+/usr/java/default
+PATH=/usr/lib64/qt-3.3/bin:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/sbin:/sbin:/usr/java/jdk1.7.0_67-cloudera/bin:/usr/java/default/bin:/home/training/bin:/home/training/training_materials/admin/scripts
+training@lion:~$ sudo rpm -qa | grep python-2.6
+python-2.6.6-52.el6.x86_64
+training@lion:~$ chkconfig | grep mysqld
+mysqld         	0:off	1:off	2:on	3:on	4:on	5:on	6:off
+training@lion:~$ sudo service mysqld status
+mysqld (pid  1369) is running...
+
+training@lion:/etc$ cat /etc/redhat-release /etc/system-release
+CentOS release 6.4 (Final)
+CentOS release 6.4 (Final)
+training@lion:/etc$ 
 
 ssh training@lion ip addr
 
