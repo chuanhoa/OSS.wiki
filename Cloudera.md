@@ -1,7 +1,9 @@
 Cloudera
 
+
 ssh training@lion ip addr
 
+Firefox - Use System Proxy
 [training@localhost Desktop]$ cat ~/bin/start_SOCKS5_proxy.sh
 #!/bin/bash
 
