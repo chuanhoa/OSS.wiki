@@ -3,6 +3,10 @@ Cloudera
 yum repolist
 yum list mysql
 
+ps aux | grep java
+free -m
+
+
 http://<CM>:7180
 training@lion:~$ java -version ; echo $JAVA_HOME ; env | grep PATH
 java version "1.7.0_67"
