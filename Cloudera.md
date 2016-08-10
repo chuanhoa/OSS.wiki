@@ -1,5 +1,8 @@
 Cloudera
 
+lsblk
+hdparm -t /dev/sda
+
 https://blogs.msdn.microsoft.com/timomta/2015/06/11/how-to-convert-a-vmware-vmdk-to-hyper-v-vhd/
 
 ### URL
