@@ -1,5 +1,14 @@
 Cloudera
 
+https://blogs.msdn.microsoft.com/timomta/2015/06/11/how-to-convert-a-vmware-vmdk-to-hyper-v-vhd/
+
+### URL
+<CM>:7180
+<HistoryServer>:19888
+
+
+
+
 yum repolist
 yum list mysql
 
