@@ -1,7 +1,8 @@
 Cloudera
 
-curl -u admin:admin "http://lion:7180/api/v1/cluster"
-curl -u admin:admin "http://lion:7180/api/v1/<job-id>"
+curl -u admin:admin "http://lion:7180/api/v1/clusters"
+curl -X POST -u admin:admin "http://lion:7180/api/v1/clusters/Cluster%201/commands/restart"
+curl -u admin:admin "http://lion:7180/api/v1/clusters/<Cluster name>/commands/restart"
 
 lsblk
 hdparm -t /dev/sda
