@@ -1,5 +1,8 @@
 Cloudera
 
+curl -u admin:admin "http://lion:7180/api/v1/cluster"
+curl -u admin:admin "http://lion:7180/api/v1/<job-id>"
+
 lsblk
 hdparm -t /dev/sda
 
