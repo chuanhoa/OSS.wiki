@@ -1,5 +1,7 @@
 Cloudera
 
+http://archive.cloudera.com/cdh5/cdh/5/hadoop/
+
 curl -u admin:admin "http://lion:7180/api/v1/clusters"
 curl -X POST -u admin:admin "http://lion:7180/api/v1/clusters/Cluster%201/commands/restart"
 curl -u admin:admin "http://lion:7180/api/v1/clusters/<Cluster name>/commands/restart"
